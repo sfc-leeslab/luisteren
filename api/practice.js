@@ -9,8 +9,9 @@ module.exports=async(req,res)=>{
   const profile=await lib.profile(u.group),a=await lib.getAssignment(u.group),rows=await r.history(u);
   const fragments=(await lib.metadata()).filter(x=>x.status==='published'&&x.profiles.includes(profile));
   const assigned=a?.schoolYear===y.yearOf(u)?fragments.find(x=>x.id===a.id):null;
+  const assignedLevel=assigned?lib.assignmentLevel(assigned,a):null;
   const target=u.practiceTargets?.luisterlab;
-  out={profile,skills:lib.skills,aiEnabled:enabled(),available:fragments.map(x=>({level:x.level,skills:x.skills,source:x.source})),assignment:assigned?{title:assigned.title,level:assigned.level,views:a.views}:null,
+  out={profile,skills:lib.skills,aiEnabled:enabled(),available:fragments.flatMap(x=>lib.fragmentLevels(x).map(level=>({level,skills:x.skills,source:x.source}))),assignment:assigned&&assignedLevel?{title:assigned.title,level:assignedLevel,views:a.views}:null,
    advice:Object.fromEntries(Object.keys(lib.skills).map(skill=>[skill,r.advice(rows,profile,skill)])),target:target?.year===y.yearOf(u)&&target.group===u.group?{skill:target.skill,level:target.level,label:target.label}:null,reminder:r.reminder(rows,'gemiddeld')};
  }else if(b.action==='start'){
   if(![5,8,10].includes(b.count)||!lib.levels.includes(b.level)||!['library','approved-ai','assigned','fresh'].includes(b.mode)||b.skill&&!Object.hasOwn(lib.skills,b.skill))s.fail(400,'Kies geldige oefeninstellingen.');
@@ -22,7 +23,7 @@ module.exports=async(req,res)=>{
    if(!lib.genres.includes(b.genre))s.fail(400,'Kies een tekstsoort.');
    const v=await ai.voice(u,{profile,level:b.level,genre:b.genre,skill:b.skill});fragment={title:'Nieuw AI-fragment · '+b.genre,source:'ai',text:v.text,level:b.level,genre:b.genre};audio=v.audio.toString('base64');
   }else ({fragment,profile,assignedViews}=await lib.available(u,b,seen));
-  // Assigned fragment determines its level; focused questions require a compatible fragment.
+  // The selected or assigned exercise level controls questions, listening limits and saved results.
   const focus=b.mode==='assigned'&&b.skill&&!fragment.skills.includes(b.skill)?'':b.skill||'';
   const qs=await ai.questions(u,fragment,b.count,focus,profile);
   out={...await r.create(u,fragment,profile,qs,assignedViews!==undefined?assignedViews:fragment.level==='basis'?null:fragment.level==='gemiddeld'?3:2,focus),media:fragment.media||null,audio};
