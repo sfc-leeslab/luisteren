@@ -2,3 +2,23 @@
 
 #player video{width:100%;max-height:520px;background:#123d34;border-radius:12px}
 .sfc-header .sfc-brand{text-decoration:none;color:inherit}.sfc-header .sfc-brand:focus-visible{outline:3px solid #ffd21b;outline-offset:4px}
+
+/* Zelfde tweekoloms oefenweergave als LeesLab: bron blijft bij het scrollen zichtbaar. */
+#exercise{width:min(1260px,calc(100vw - 40px));max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+.exercise-intro{margin:0 0 20px}
+.listening-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px;align-items:start}
+.listening-pane{position:sticky;top:16px;min-width:0;border:2px solid #c7e2d0;background:#f7fcf7;border-radius:16px;padding:19px 20px}
+.listening-pane h3,.question-pane h3{margin:0 0 8px;font-size:1.12rem;line-height:1.4;overflow-wrap:anywhere}
+.listening-pane #source{margin:0 0 14px;font-size:.88rem}
+.listening-pane #player{min-width:0}
+.listening-pane #player iframe,.listening-pane #player>div{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px}
+.listening-pane #player video{display:block;width:100%;max-height:46vh;object-fit:contain}
+.player-actions{margin-top:14px;gap:8px}
+.player-actions strong{font-size:.87rem}
+.listening-pane #playerStatus,.listening-note{font-size:.83rem;margin:10px 0 0}
+.question-pane{min-width:0}
+.question-pane .question{margin:12px 0;padding:17px}
+.question-pane .question label{margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}
+.question-pane textarea{min-height:100px}
+@media(min-width:821px) and (max-height:620px){.listening-pane{position:static}}
+@media(max-width:820px){#exercise{width:auto;left:auto;transform:none}.listening-layout{grid-template-columns:minmax(0,1fr);gap:20px}.listening-pane{position:static;padding:15px}.question-pane .question{padding:15px}}
