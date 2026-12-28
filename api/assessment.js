@@ -1,2 +1,2 @@
 'use strict';
-module.exports=(req,res)=>require('../lib/lessons').main(req,res,'assessment');
+module.exports=(_req,res)=>{res.setHeader('Cache-Control','no-store');return res.status(410).json({error:'Deze oude route is uitgeschakeld. Gebruik de beveiligde LuisterLab-versie.'});};

@@ -1,3 +1,2 @@
-"use strict";
-const {handler}=require('../lib/vercel-adapter');
-module.exports=(req,res)=>handler(req,res,'generate');
+'use strict';
+module.exports=(_req,res)=>{res.setHeader('Cache-Control','no-store');return res.status(410).json({error:'Deze oude route is uitgeschakeld. Gebruik de beveiligde LuisterLab-versie.'});};
