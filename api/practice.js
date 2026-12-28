@@ -24,7 +24,7 @@ module.exports=async(req,res)=>{
   }else ({fragment,profile,assignedViews}=await lib.available(u,b,seen));
   // Assigned fragment determines its level; focused questions require a compatible fragment.
   const focus=b.mode==='assigned'&&b.skill&&!fragment.skills.includes(b.skill)?'':b.skill||'';
-  const qs=await ai.questions(u,fragment,b.count,focus);
+  const qs=await ai.questions(u,fragment,b.count,focus,profile);
   out={...await r.create(u,fragment,profile,qs,assignedViews!==undefined?assignedViews:fragment.level==='basis'?null:fragment.level==='gemiddeld'?3:2,focus),media:fragment.media||null,audio};
  }else if(b.action==='grade'){
   const ex=await r.load(u,b.id),answers=b.answers;if(!Array.isArray(answers)||answers.length!==ex.data.questions.length||answers.some(a=>typeof a!=='string'||!a.trim()||a.length>1500))s.fail(400,'Beantwoord alle vragen (maximaal 1500 tekens).');
