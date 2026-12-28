@@ -1,0 +1,73 @@
+/* SFC leerlinglabs — gedeelde, lokale huisstijl. Functionele lay-out en printregels blijven intact. */
+@media screen {
+  :root {
+    --green:#164b40; --green2:#276e59; --teal:#164b40; --navy:#164b40;
+    --navydark:#123d34; --ink:#172b28; --muted:#5e716b;
+    --line:#dce7e1; --bg:#f4f8f5; --light:#eaf3ec;
+    --white:#fff; --gold:#ffd21b; --yellow:#ffd21b; --orange:#ed5a26;
+    --shadow:0 10px 30px rgba(13,57,43,.07);
+    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg);color:var(--ink);
+  }
+  body.sfc-lab {margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,-apple-system,'Segoe UI',sans-serif}
+  body.sfc-lab > header.sfc-header {
+    display:block;position:relative;background:#123d34;color:white;
+    margin:0;padding:0;overflow:visible;border:0;
+  }
+  .sfc-header::before,.sfc-header::after {content:none}
+  .sfc-header .sfc-header-inner {
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    gap:14px;max-width:1200px;margin:auto;padding:17px 20px;
+  }
+  .sfc-header .sfc-brand {display:flex;align-items:center;gap:12px;min-width:0}
+  .sfc-header .sfc-logo {display:block;width:46px;height:46px;object-fit:contain;flex:none;border-radius:50%;background:#fff}
+  .sfc-header .sfc-name {font-size:22px;font-weight:800;letter-spacing:-.55px;line-height:1.2;color:white;margin:0}
+  .sfc-header .sfc-name span {color:#ffd21b}
+  .sfc-header .sfc-subtitle {display:block;font-size:12px;line-height:1.4;color:#d4e8df;margin-top:3px}
+  .sfc-header .sfc-header-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sfc-header .sfc-header-actions .nav {background:#fff;color:#164b40;border:1px solid #dce7e1;box-shadow:none}
+  .sfc-header .sfc-header-actions .nav:hover:not(:disabled) {background:#eaf3ec;color:#164b40}
+  .sfc-header {border-bottom:4px solid transparent!important;border-image:linear-gradient(to right,#276e59 0 70%,#ed5a26 70% 87%,#ffd21b 87% 100%) 1!important}
+  .sfc-lab .sfc-intro {max-width:1200px;margin:0 auto;padding:26px 20px 8px;color:var(--ink);background:none}
+  .sfc-lab .sfc-intro h2,.sfc-lab .sfc-intro h1,.sfc-lab .hero h1 {
+    font-size:clamp(28px,4.2vw,42px);line-height:1.13;letter-spacing:-1.15px;margin:0 0 10px;color:var(--ink);
+  }
+  .sfc-lab .sfc-intro p,.sfc-lab .hero p {color:var(--muted);max-width:780px;margin:0;line-height:1.6}
+  .sfc-lab .panel,.sfc-lab .card {
+    background:white;border-color:var(--line);border-radius:18px;box-shadow:var(--shadow);
+  }
+  .sfc-lab .panel h2,.sfc-lab .card h2 {font-size:20px;line-height:1.35;letter-spacing:-.35px}
+  .sfc-lab :is(input[type=text],input[type=password],input[type=url],input[type=number],select,textarea){
+    border-color:#cad9d0;border-radius:10px;color:var(--ink);font-family:inherit;
+  }
+  .sfc-lab :is(input,textarea,select):focus {outline:2px solid #276e59;outline-offset:1px}
+  .sfc-lab :is(button,summary,a):focus-visible {outline:2px solid #276e59;outline-offset:3px}
+  .sfc-lab input:is([type=checkbox],[type=radio]) {accent-color:#164b40}
+  .sfc-lab :is(.btn,.card button,.panel button) {border-radius:11px;font-weight:750}
+  .sfc-lab :is(.btn:not(.alt):not(.outline):not(.danger),.card button:not([class]),.panel button:not([class])) {background:#164b40;color:white;box-shadow:none}
+  .sfc-lab :is(.btn:not(.alt):not(.outline):not(.danger),.card button:not([class]),.panel button:not([class])):hover:not(:disabled) {background:#276e59;color:white}
+  .sfc-lab :is(.btn.alt,.card button.alt,.panel button.alt,.card button.secondary,.card button.ghost) {background:#eaf3ec;color:#164b40;border:1px solid #c9e2d3;box-shadow:none}
+  .sfc-lab :is(.btn.alt,.card button.alt,.panel button.alt,.card button.secondary,.card button.ghost):hover:not(:disabled) {background:#d6e9de;color:#164b40}
+  .sfc-lab .card button.chosen,.sfc-lab .card button.active {background:#164b40;color:white;border-color:#164b40}
+  .sfc-lab .card .source-switch button:not(.chosen) {background:#eaf3ec;color:#164b40;border-color:#c9e2d3}
+  .sfc-lab .btn.outline {background:white;color:#164b40;box-shadow:none;border:1px solid #c9e2d3}
+  .sfc-lab .btn.danger {background:#fff0eb;color:#a03c32;box-shadow:none}
+  .sfc-lab .tag {background:#fff0b1;color:#62480f;border-color:#ecd58b}
+  .sfc-lees .wrap {max-width:1200px}
+  .sfc-lees .auth-card {margin-top:24px}
+  .sfc-taal main,.sfc-luister main {max-width:1200px}
+  .sfc-woord .hero {background:transparent;color:var(--ink)}
+  .sfc-woord .hero::after {content:none}
+  .sfc-woord .hero .inner {max-width:1200px;padding:26px 20px 8px}
+  .sfc-woord .hero .inner > div:first-child {color:var(--muted)!important}
+  .sfc-woord main.wrap {max-width:1200px;margin:16px auto 60px}
+  .sfc-woord .btn {box-shadow:none}
+  @media(max-width:650px){
+    .sfc-header .sfc-header-inner {padding:14px 16px}
+    .sfc-header .sfc-logo {width:40px;height:40px}
+    .sfc-header .sfc-name {font-size:20px}
+    .sfc-lab .panel,.sfc-lab .card {border-radius:14px}
+    .sfc-lab .sfc-intro,.sfc-woord .hero .inner {padding:20px 16px 4px}
+  }
+}
+@media print{.sfc-header,.sfc-intro{display:none!important}}
