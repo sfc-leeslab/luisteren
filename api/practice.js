@@ -31,10 +31,10 @@ module.exports=async(req,res)=>{
  }else if(b.action==='reveal'){
   await s.limit('listen:reveal:'+u.id,30,3600);out=await r.reveal(u,b.id);
  }else if(b.action==='grade'){
-  const ex=await r.load(u,b.id),answers=b.answers;r.requireRevealed(ex);if(!Array.isArray(answers)||answers.length!==ex.data.questions.length||answers.some(a=>typeof a!=='string'||!a.trim()||a.length>1500))s.fail(400,'Beantwoord alle vragen (maximaal 1500 tekens).');
+  const reflection=require("../lib/reflection").read(b.reflection);const ex=await r.load(u,b.id),answers=b.answers;r.requireRevealed(ex);if(!Array.isArray(answers)||answers.length!==ex.data.questions.length||answers.some(a=>typeof a!=='string'||!a.trim()||a.length>1500))s.fail(400,'Beantwoord alle vragen (maximaal 1500 tekens).');
   // Avoid sending readily recognizable contact identifiers to the AI.
   const safe=answers.map(a=>a.replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[e-mailadres]').replace(/(?:\+\d{1,3}[\s.-]?)?(?:\d[\s.-]?){9,15}/g,'[nummer]'));
-  const graded=await ai.grade(u,ex.data,safe);out={record:await r.finish(u,ex,safe,graded)};
+  const graded=await ai.grade(u,ex.data,safe);out={record:await r.finish(u,ex,safe,graded,reflection)};
  }else s.fail(400,'Onbekende actie.');
  return res.status(200).json(out);
  }catch(e){return s.sendError(res,e);}
